@@ -195,7 +195,7 @@ const SLIGHT_SCALE_DOWN: f32 = 0.9375;
 
 pub fn fps_controller_input(
     key_input: Res<ButtonInput<KeyCode>>,
-    mut mouse_events: EventReader<MouseMotion>,
+    mut mouse_events: MessageReader<MouseMotion>,
     mut query: Query<(&FpsController, &mut FpsControllerInput)>,
 ) {
     for (controller, mut input) in query
@@ -369,7 +369,7 @@ pub fn fps_controller_move(
                         velocity.0,
                         dt,
                     );
-                    add.y = -controller.gravity * dt;
+                    add.y -= controller.gravity * dt;
                     velocity.0 += add;
 
                     let air_speed = velocity.xz().length();
@@ -404,7 +404,7 @@ pub fn fps_controller_move(
                     panic!("Controller must use a cylinder or capsule collider")
                 }
 
-                // Step offset really only works best for cylinders
+                // Step offset really only werks best for cylinders
                 // For capsules the player has to practically teleported to fully step up
                 if collider.shape().as_cylinder().is_some()
                     && controller.experimental_step_offset > f32::EPSILON
@@ -558,6 +558,7 @@ fn acceleration(
     }
 
     let acceleration_speed = f32::min(acceleration * wish_speed * dt, add_speed);
+    info!("Acceleration is {:?}", wish_direction * acceleration_speed);
     wish_direction * acceleration_speed
 }
 
