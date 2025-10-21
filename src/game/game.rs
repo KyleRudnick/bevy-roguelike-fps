@@ -1,18 +1,18 @@
 use avian3d::prelude::*;
 use bevy::{
-    camera::Exposure,
     diagnostic::FrameTimeDiagnosticsPlugin,
     gltf::{Gltf, GltfMesh, GltfNode},
     math::Vec3Swizzles,
     prelude::*,
     window::{CursorGrabMode, CursorOptions},
 };
-use std::f32::consts::TAU;
+
+use super::config::config;
+use super::player::player;
 
 use super::player::movement_controller::*;
+use super::ui::ui;
 pub struct GamePlugin;
-
-const SPAWN_POINT: Vec3 = Vec3::new(0.0, 4.0, 0.0);
 
 impl Plugin for GamePlugin {
     fn build(&self, app: &mut App) {
@@ -24,15 +24,18 @@ impl Plugin for GamePlugin {
         .insert_resource(ClearColor(Color::linear_rgb(0.83, 0.96, 0.96)))
         // Add plugins
         .add_plugins(PhysicsPlugins::default())
-        .add_plugins(FrameTimeDiagnosticsPlugin::default())
         // .add_plugins(PhysicsDebugPlugin::default())
-        .add_plugins(FpsControllerPlugin)
         // Add systems
+        .add_plugins(config::ConfigPlugin)
+        .add_plugins(player::PlayerPlugin)
         .add_systems(Startup, setup)
         .add_systems(
             Update,
-            (manage_cursor, scene_colliders, display_text, respawn),
-        );
+            (manage_cursor, scene_colliders), //display_text, respawn),
+        )
+        .add_plugins(FpsControllerPlugin)
+        .add_plugins(FrameTimeDiagnosticsPlugin::default())
+        .add_plugins(ui::UIPlugin);
     }
 }
 fn setup(mut commands: Commands, mut window: Query<&mut Window>, assets: Res<AssetServer>) {
@@ -53,55 +56,55 @@ fn setup(mut commands: Commands, mut window: Query<&mut Window>, assets: Res<Ass
     // The other is a "render" player that is what is displayed to the user
     // This distinction is useful for later on if you want to add multiplayer,
     // where often time these two ideas are not exactly synced up
-    let height = 3.0;
-    let logical_entity = commands
-        .spawn((
-            Collider::cylinder(0.5, height),
-            // A capsule can be used but is NOT recommended
-            // If you use it, you have to make sure each segment point is
-            // equidistant from the translation of the player transform
-            // Collider::capsule(0.5, height),
-            Friction {
-                dynamic_coefficient: 0.0,
-                static_coefficient: 0.0,
-                combine_rule: CoefficientCombine::Min,
-            },
-            Restitution {
-                coefficient: 0.0,
-                combine_rule: CoefficientCombine::Min,
-            },
-            LinearVelocity::ZERO,
-            RigidBody::Dynamic,
-            //Sleeping,
-            LockedAxes::ROTATION_LOCKED,
-            Mass(1.0),
-            GravityScale(0.0),
-            Transform::from_translation(SPAWN_POINT),
-            LogicalPlayer,
-            FpsControllerInput {
-                pitch: -TAU / 12.0,
-                yaw: TAU * 5.0 / 8.0,
-                ..default()
-            },
-            FpsController {
-                air_acceleration: 80.0,
-                ..default()
-            },
-        ))
-        .insert(CameraConfig {
-            height_offset: -0.5,
-        })
-        .id();
-
-    commands.spawn((
-        Camera3d::default(),
-        Projection::Perspective(PerspectiveProjection {
-            fov: TAU / 5.0,
-            ..default()
-        }),
-        Exposure::SUNLIGHT,
-        RenderPlayer { logical_entity },
-    ));
+    // let height = 3.0;
+    // let logical_entity = commands
+    //     .spawn((
+    //         Collider::cylinder(0.5, height),
+    //         // A capsule can be used but is NOT recommended
+    //         // If you use it, you have to make sure each segment point is
+    //         // equidistant from the translation of the player transform
+    //         // Collider::capsule(0.5, height),
+    //         Friction {
+    //             dynamic_coefficient: 0.0,
+    //             static_coefficient: 0.0,
+    //             combine_rule: CoefficientCombine::Min,
+    //         },
+    //         Restitution {
+    //             coefficient: 0.0,
+    //             combine_rule: CoefficientCombine::Min,
+    //         },
+    //         LinearVelocity::ZERO,
+    //         RigidBody::Dynamic,
+    //         //Sleeping,
+    //         LockedAxes::ROTATION_LOCKED,
+    //         Mass(1.0),
+    //         GravityScale(0.0),
+    //         Transform::from_translation(SPAWN_POINT),
+    //         LogicalPlayer,
+    //         FpsControllerInput {
+    //             pitch: -TAU / 12.0,
+    //             yaw: TAU * 5.0 / 8.0,
+    //             ..default()
+    //         },
+    //         FpsController {
+    //             air_acceleration: 80.0,
+    //             ..default()
+    //         },
+    //     ))
+    //     .insert(CameraConfig {
+    //         height_offset: -0.5,
+    //     })
+    //     .id();
+    //
+    // commands.spawn((
+    //     Camera3d::default(),
+    //     Projection::Perspective(PerspectiveProjection {
+    //         fov: TAU / 5.0,
+    //         ..default()
+    //     }),
+    //     Exposure::SUNLIGHT,
+    //     RenderPlayer { logical_entity },
+    // ));
 
     commands.insert_resource(MainScene {
         handle: assets.load("playground.glb"),
@@ -123,17 +126,6 @@ fn setup(mut commands: Commands, mut window: Query<&mut Window>, assets: Res<Ass
             ..default()
         },
     ));
-}
-
-fn respawn(mut query: Query<(&mut Transform, &mut LinearVelocity)>) {
-    for (mut transform, mut velocity) in &mut query {
-        if transform.translation.y > -50.0 {
-            continue;
-        }
-
-        velocity.0 = Vec3::ZERO;
-        transform.translation = SPAWN_POINT;
-    }
 }
 
 #[derive(Resource)]

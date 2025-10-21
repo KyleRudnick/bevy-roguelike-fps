@@ -1,0 +1,7 @@
+/home/kyle/rust/bevy_fps_controller/.devenv/flake.json
+/home/kyle/rust/bevy_fps_controller/.devenv.flake.nix
+/home/kyle/rust/bevy_fps_controller/.env
+/home/kyle/rust/bevy_fps_controller/devenv.local.nix
+/home/kyle/rust/bevy_fps_controller/devenv.lock
+/home/kyle/rust/bevy_fps_controller/devenv.nix
+/home/kyle/rust/bevy_fps_controller/devenv.yaml

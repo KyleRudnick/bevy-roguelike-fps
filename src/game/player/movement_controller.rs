@@ -6,27 +6,6 @@ use avian3d::{
 };
 use bevy::{input::mouse::MouseMotion, math::Vec3Swizzles, prelude::*};
 
-/// Manages the FPS controllers. Executes in `PreUpdate`, after bevy's internal
-/// input processing is finished.
-///
-/// If you need a system in `PreUpdate` to execute after FPS Controller's systems,
-/// Do it like so:
-///
-/// ```
-/// # use bevy::prelude::*;
-///
-/// struct MyPlugin;
-/// impl Plugin for MyPlugin {
-///     fn build(&self, app: &mut App) {
-///         app.add_systems(
-///             PreUpdate,
-///             my_system.after(bevy_fps_controller::controller::fps_controller_render),
-///         );
-///     }
-/// }
-///
-/// fn my_system() { }
-/// ```
 pub struct FpsControllerPlugin;
 
 impl Plugin for FpsControllerPlugin {
@@ -558,16 +537,11 @@ fn acceleration(
     }
 
     let acceleration_speed = f32::min(acceleration * wish_speed * dt, add_speed);
-    info!("Acceleration is {:?}", wish_direction * acceleration_speed);
     wish_direction * acceleration_speed
 }
 
 fn get_pressed(key_input: &Res<ButtonInput<KeyCode>>, key: KeyCode) -> f32 {
-    if key_input.pressed(key) {
-        1.0
-    } else {
-        0.0
-    }
+    if key_input.pressed(key) { 1.0 } else { 0.0 }
 }
 
 fn get_axis(key_input: &Res<ButtonInput<KeyCode>>, key_pos: KeyCode, key_neg: KeyCode) -> f32 {
