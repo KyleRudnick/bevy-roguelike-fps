@@ -1,9 +1,13 @@
 use super::gunplay::ak47::ak74::AK47Plugin;
 use super::movement_controller::*;
+use super::player_action::*;
+use crate::game::game::GameState;
 use avian3d::prelude::*;
 use bevy::camera::Exposure;
 use bevy::prelude::*;
+use leafwing_input_manager::prelude::*;
 use std::f32::consts::TAU;
+
 pub struct PlayerPlugin;
 
 const SPAWN_POINT: Vec3 = Vec3::new(0.0, 4.0, 0.0);
@@ -11,7 +15,8 @@ const SPAWN_POINT: Vec3 = Vec3::new(0.0, 4.0, 0.0);
 impl Plugin for PlayerPlugin {
     fn build(&self, app: &mut App) {
         app.add_plugins(AK47Plugin)
-            .add_systems(Startup, init_player)
+            .add_plugins(InputManagerPlugin::<PlayerAction>::default())
+            .add_systems(OnEnter(GameState::Game), init_player)
             .add_systems(Update, respawn);
     }
 }
