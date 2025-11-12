@@ -124,12 +124,6 @@ fn start_game(mut commands: Commands, mut window: Query<&mut Window>, assets: Re
     ));
 }
 
-#[derive(Resource)]
-struct MainScene {
-    handle: Handle<Gltf>,
-    is_loaded: bool,
-}
-
 fn scene_colliders(
     mut commands: Commands,
     mut main_scene: ResMut<MainScene>,

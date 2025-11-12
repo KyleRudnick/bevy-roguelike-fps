@@ -21,21 +21,6 @@ impl Plugin for PlayerPlugin {
     }
 }
 
-#[derive(Component)]
-struct PlayerCamera;
-
-#[derive(Component)]
-pub struct HandRight;
-
-#[derive(Component)]
-pub struct HandLeft;
-
-#[derive(Component)]
-pub struct Player {
-    pub velocity: Vec3,
-    pub gravity: f32,
-    pub speed: f32,
-}
 pub fn init_player(mut commands: Commands, _asset_server: Res<AssetServer>) {
     let height = 3.0;
     let logical_player = commands

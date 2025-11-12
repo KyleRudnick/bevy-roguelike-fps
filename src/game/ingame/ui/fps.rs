@@ -1,19 +1,5 @@
-use bevy::prelude::*;
-
 use bevy::diagnostic::DiagnosticsStore;
 use bevy::diagnostic::FrameTimeDiagnosticsPlugin;
-
-/// Marker to find the container entity so we can show/hide the FPS counter
-#[derive(Component)]
-pub struct FpsRoot;
-
-/// Marker to find the text entity so we can update it
-#[derive(Component)]
-pub struct FpsText;
-
-// Marker struct to help identify the color-changing Text component
-#[derive(Component)]
-pub struct AnimatedText;
 
 pub fn setup_fps_counter(mut commands: Commands, assets: Res<AssetServer>) {
     info!("Setup fps counter started");

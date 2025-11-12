@@ -1,23 +1,9 @@
-[package]
-name = "bevy_fps_controller"
-version = "16.1.0"
-edition = "2024"
-authors = ["bevy_fps_controller"]
-repository = "https://github.com/qhdwight/bevy_fps_controller"
-categories = ["game-engines"]
-license = "MIT OR Apache-2.0"
-readme = "README.md"
-description = "Bevy plugin that adds a Source engine inspired FPS movement controller"
-
-[dependencies]
-bevy = { version = "0.17", features = ["serialize"] }
-avian3d = { version = "0.4", optional = true }
-serde = { version = "1.0", features = ["derive"] }
-leafwing-input-manager = "0.18"
-ron = "0.11"
-[features]
-default = ["avian"]
-avian = ["dep:avian3d"]
+[workspace]
+members = [
+  "game",
+  "components",
+  "systems",
+]
 
 # Enable max optimizations for dependencies, but not for our code:
 [profile.dev.package."*"]
