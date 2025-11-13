@@ -34,7 +34,11 @@ impl Plugin for IngamePlugin {
     }
 }
 
-fn start_game(mut commands: Commands, mut window: Query<&mut Window>, assets: Res<AssetServer>) {
+pub fn start_game(
+    mut commands: Commands,
+    mut window: Query<&mut Window>,
+    assets: Res<AssetServer>,
+) {
     let mut window = window.single_mut().unwrap();
     window.title = String::from("Minimal FPS Controller Example");
 

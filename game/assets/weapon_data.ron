@@ -1,0 +1,16 @@
+{
+    "AK47": (
+        damage: 10.0,
+        fire_rate: 0.5,
+        projectile_speed: 600.0,
+        ammo_capacity: 30,
+        projectile_scene: "models/ak47.glb#Scene0",
+    ),
+    "M9": (
+        damage: 10.0,
+        fire_rate: 1,
+        projectile_speed: 0.0,
+        ammo_capacity: 0,
+        projectile_scene: "models/m9.glb#Scene0",
+    ),
+}

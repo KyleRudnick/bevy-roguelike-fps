@@ -541,7 +541,11 @@ fn acceleration(
 }
 
 fn get_pressed(key_input: &Res<ButtonInput<KeyCode>>, key: KeyCode) -> f32 {
-    if key_input.pressed(key) { 1.0 } else { 0.0 }
+    if key_input.pressed(key) {
+        1.0
+    } else {
+        0.0
+    }
 }
 
 fn get_axis(key_input: &Res<ButtonInput<KeyCode>>, key_pos: KeyCode, key_neg: KeyCode) -> f32 {
