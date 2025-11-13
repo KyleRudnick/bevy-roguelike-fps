@@ -1,16 +1,24 @@
-use crate::game::game::GameState;
 use bevy::{app::AppExit, color::palettes::css::CRIMSON, ecs::spawn::SpawnIter, prelude::*};
+use components::ingame::game::GameState;
+use components::menu::menu::*;
 
 const TEXT_COLOR: Color = Color::srgb(0.9, 0.9, 0.9);
+const NORMAL_BUTTON: Color = Color::srgb(0.15, 0.15, 0.15);
+const HOVERED_BUTTON: Color = Color::srgb(0.25, 0.25, 0.25);
+const HOVERED_PRESSED_BUTTON: Color = Color::srgb(0.25, 0.65, 0.25);
+const PRESSED_BUTTON: Color = Color::srgb(0.35, 0.75, 0.35);
 
+pub fn init_menu_camera(mut commands: Commands) {
+    commands.spawn((Camera2d, MenuCamera));
+}
 /// This system unrolls the menu state for example removing the camera so that the in game 3d camera is the sole camera
-fn exit_menu(mut commands: Commands, query: Query<Entity, With<MenuCamera>>) {
+pub fn exit_menu(mut commands: Commands, query: Query<Entity, With<MenuCamera>>) {
     let menu_camera = query.single().unwrap();
     commands.entity(menu_camera).despawn();
 }
 
 // This system handles changing all buttons color based on mouse interaction
-fn button_system(
+pub fn button_system(
     mut interaction_query: Query<
         (&Interaction, &mut BackgroundColor, Option<&SelectedOption>),
         (Changed<Interaction>, With<Button>),
@@ -45,11 +53,11 @@ fn button_system(
 //     }
 // }
 
-fn menu_setup(mut menu_state: ResMut<NextState<MenuState>>) {
+pub fn menu_setup(mut menu_state: ResMut<NextState<MenuState>>) {
     menu_state.set(MenuState::Main);
 }
 
-fn main_menu_setup(mut commands: Commands, asset_server: Res<AssetServer>) {
+pub fn main_menu_setup(mut commands: Commands, asset_server: Res<AssetServer>) {
     // Common style for all buttons on the screen
     let button_node = Node {
         width: px(300),
@@ -150,7 +158,7 @@ fn main_menu_setup(mut commands: Commands, asset_server: Res<AssetServer>) {
     ));
 }
 
-fn settings_menu_setup(mut commands: Commands) {
+pub fn settings_menu_setup(mut commands: Commands) {
     let button_node = Node {
         width: px(200),
         height: px(65),
@@ -202,7 +210,7 @@ fn settings_menu_setup(mut commands: Commands) {
     ));
 }
 
-fn menu_action(
+pub fn menu_action(
     interaction_query: Query<
         (&Interaction, &MenuButtonAction),
         (Changed<Interaction>, With<Button>),
