@@ -1,9 +1,0 @@
-(
-    bindings: {
-        MoveForward: [Key(KeyW)],
-        MoveBackward: [Key(KeyS)],
-        Fire: [Mouse(Left)], 
-        SwitchWeapon1: [Key(Digit1)],
-        SwitchWeapon2: [Key(Digit2)],
-    }
-)

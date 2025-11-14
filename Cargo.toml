@@ -1,11 +1,12 @@
 [workspace]
 members = [
-  "game",
   "components",
-  "systems",
+  "logic",
 ]
 resolver = "3"
 
+[env]
+BEVY_ASSET_ROOT = { value = "assets/", relative = true }
 # Enable max optimizations for dependencies, but not for our code:
 [profile.dev.package."*"]
 opt-level = 3
